@@ -1,5 +1,6 @@
 # Hello, Introduction to Programming Students! Welcome to PA2!
 # Your task is to implement the necessary functions in this file.
+from jinja2.utils import missing
 
 # In this assignment, we will work with dictionaries. Dictionaries are a
 # data structure used to store data in key-value pairs.
@@ -21,9 +22,9 @@
 #     whether the item has been picked up.
 
 rooms = {
-    'Grand Hall': {'n': None, 's': 'Library', 'e': 'Dining Room', 'w': None},
+    'Grand Hall': {'n': "Attic", 's': 'Library', 'e': 'Dining Room', 'w': None},
     'Library': {'n': 'Grand Hall', 's': None, 'e': None, 'w': None},
-    'Dining Room': {'n': None, 's': None, 'e': 'Garden', 'w': 'Grand Hall'},
+    'Dining Room': {'n': "Kitchen", 's': "Chilly Room", 'e': 'Garden', 'w': 'Grand Hall'},
     'Garden': {'n': None, 's': None, 'e': None, 'w': 'Dining Room'},
     'Secret Room': {'n': None, 's': None, 'e': None, 'w': 'Garden'},
     # TODO TASK 4 EXPAND THE HOUSE
@@ -34,13 +35,14 @@ room_descriptions = {
     'Library': "You are surrounded by towering ancient books in the Library.",
     'Dining Room': "The dusty Dining Room feels eerily quiet.",
     'Garden': "You find yourself in an overgrown Garden.",
-    'Secret Room': "A mysterious Secret Room with a glowing artifact lies ahead."
+    'Secret Room': "A mysterious Secret Room with a glowing artifact lies ahead.",
 }
 
 room_objects = {
     'Library': {'item': 'ancient_book of secrets', 'in_inventory': False},
     'Dining Room': {'item': 'mysterious hidden key', 'in_inventory': False},
     'Secret Room': {'item': 'glowing artifact', 'in_inventory': False},
+
     # TODO TASK 6 MYSTICAL ARTIFACTS
 }
 
@@ -55,15 +57,23 @@ room_objects = {
 #       room's description (use `room_descriptions`). If invalid,
 #       print "You can't go that way."
 def Move(current_room, command):
-    print("Remove me and add your code here")
+    if rooms[current_room][command] is None:
+        print("You can't go that way! Try another command")
+    else:
+        current_room = rooms[current_room][command]
+        print(room_descriptions[current_room])
     return current_room
-
 
 # TODO: Implement `OpenFrontDoor`. This function checks if the player
 #       wins the game. If the player is in the 'Grand Hall' and has 5 items
 #       in the inventory, print a victory message and call `exit()`.
 def OpenFrontDoor(inventory, current_room):
-    print("Remove me and add your code here")
+    if len(inventory) >= 5 and  current_room == 'Grand Hall':
+        print("The magic door has unlocked. You are free!! \nFor now...")
+        exit(0)
+    else:
+        print("The door is locked. Something must be missing")
+#
 
 
 # TODO: Implement `OpenSecretRoom`. This function opens the secret room
@@ -75,7 +85,13 @@ def OpenSecretRoom(current_room, inventory):
 #       in the current room, if it hasn't been picked up yet. Add the item
 #       to the player's inventory and mark it as collected.
 def Get(current_room, inventory):
-    print("Remove me and add your code here")
+    if room_objects[current_room]["in_inventory"] is False:
+        inventory.append(room_objects[current_room]["item"])
+        room_objects[current_room]["in_inventory"] = True
+        print(f"You have acquired {room_objects[current_room]['item']}")
+    else:
+        print(f"You have already acquired {room_objects[current_room]['item']}")
+
 
 # TODO: Implement `ShowInventory`. This function displays all items in the
 #       player's inventory.
@@ -86,9 +102,9 @@ def ShowInventory(inventory):
 # TODO: Implement `Read`. This function allows the player to read the
 #       "ancient_book of secrets" if it's in the inventory.
 def Read(inventory):
-    print("Remove me and add your code here")
 
-# TODO: Implement `ToggleHide`. This function toggles the player's hiding
+
+#  TODO: Implement `ToggleHide`. This function toggles the player's hiding
 #       state, printing the appropriate message.
 def ToggleHide(hiding):
     print("Remove me and add your code here")
@@ -127,8 +143,15 @@ def ProcessCommand(command, current_room, inventory, hiding):
         Manual()
     elif command == 'q':
         Quit()
-    else:
-        print("Invalid command.")
+    elif command in "nswe":
+        current_room = Move(current_room, command)
+    elif command == "o":
+        OpenFrontDoor(inventory, current_room)
+    elif command == "g":
+        if current_room == 'Library' or current_room == 'Dining Room' or current_room == 'Secret Room':
+            Get(current_room, inventory)
+        else:
+            print("There seems to be nothing here")
 
     return current_room, hiding
 
