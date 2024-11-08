@@ -63,8 +63,11 @@ def Move(current_room, command):
 #       wins the game. If the player is in the 'Grand Hall' and has 5 items
 #       in the inventory, print a victory message and call `exit()`.
 def OpenFrontDoor(inventory, current_room):
-    print("Remove me and add your code here")
-
+    if len(inventory) >= 5 and current_room == 'Grand Hall':
+        print("The magic door has unlocked. You are free!! \nFor now...")
+        exit(0)
+    else:
+        print("The door is locked. Something must be missing")
 
 # TODO: Implement `OpenSecretRoom`. This function opens the secret room
 #       if the player is in the Garden and possesses the "mysterious hidden key".
@@ -127,6 +130,8 @@ def ProcessCommand(command, current_room, inventory, hiding):
         Manual()
     elif command == 'q':
         Quit()
+    elif command == 'o':
+        OpenFrontDoor(inventory, current_room)
     else:
         print("Invalid command.")
 
