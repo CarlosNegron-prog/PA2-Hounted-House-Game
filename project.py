@@ -170,6 +170,50 @@ def ProcessCommand(command, current_room, inventory, hiding):
 # TODO: Implement `GhostEncounterDinningRoom`. This function presents
 #       the player with a riddle and checks if they solve it correctly.
 def GhostEncounterDinningRoom():
+    print("You found a ghost in the Dining Room\n"
+          "(DON'T press anything he is going to tell you something)")
+    time.sleep(3)
+    print("*The ghost wakes up with a yawn*")
+    time.sleep(3)
+    print("Ghost: Oh hello alive creature I haven't seen someone like you in centuries.")
+    time.sleep(3)
+    print("Ghost: But, I'm glad you are here let's play a game of trivia.")
+    time.sleep(3)
+    answer = ""
+    while answer != "yes" and answer != "no":
+        answer = input("Wanna play? (yes/no) ")
+    if answer == "no":
+        time.sleep(1)
+        print("You have been killed! The ghost got mad because you didn't play with him.")
+        exit()
+    time.sleep(1)
+    print("Ghost: Okay! Here goes the first question.\n"
+          "What is the capital of Puerto Rico?")
+    answer_1 = input()
+    if answer_1.lower() != "san juan":
+        time.sleep(1)
+        print("You have been killed! The answer was wrong.")
+        exit()
+    time.sleep(1)
+    print("Ghost: Correct!\n"
+          "Who won the elections in PR?")
+    answer_2 = input()
+    if answer_2.lower() != "jenniffer gonzalez":
+        time.sleep(1)
+        print("You have been killed! The answer was wrong.")
+        exit()
+    print("Ghost: Correct!\n"
+          "Who is the singer of the song 'Un Verano Sin Ti'?")
+    answer_3 = input()
+    if answer_3.lower() != "bad bunny":
+        time.sleep(1)
+        print("You have been killed! The answer was wrong.")
+        exit()
+    time.sleep(1)
+    print("Ghost: Correct!\n"
+          "I'll let you continue your journey")
+    time.sleep(2)
+    print("The ghost disappears")
     return True
 
 
