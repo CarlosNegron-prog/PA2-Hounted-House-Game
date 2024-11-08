@@ -74,9 +74,14 @@ def OpenFrontDoor(inventory, current_room):
 # TODO: Implement `OpenSecretRoom`. This function opens the secret room
 #       if the player is in the Garden and possesses the "mysterious hidden key".
 def OpenSecretRoom(current_room, inventory):
-    print("secret room")
+    if current_room == 'Garden':
+        if "mysterious hidden key" in inventory:
+            rooms[current_room]['e'] = "Secret Room"
+            print("You opened the Secret Room")
+        elif "mysterious hidden key" not in inventory:
+            print("You need the mysterious hidden key to open the secret room")
 
-        # TODO: Implement `Get`. This function allows the player to pick up an item
+# TODO: Implement `Get`. This function allows the player to pick up an item
 #       in the current room, if it hasn't been picked up yet. Add the item
 #       to the player's inventory and mark it as collected.
 def Get(current_room, inventory):
@@ -133,6 +138,8 @@ def ProcessCommand(command, current_room, inventory, hiding):
         Quit()
     elif command in "nswe" and not hiding:
         current_room = Move(current_room, command)
+    elif current_room == 'Garden' and command == 'o' and not hiding:
+        OpenSecretRoom(current_room, inventory)
     else:
         print("Invalid command.")
 
