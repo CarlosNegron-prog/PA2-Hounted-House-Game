@@ -4,7 +4,9 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="053d5072-0a6b-4fa3-8a0c-2b630ee8b90d" name="Changes" comment="implemented Get command" />
+    <list default="true" id="053d5072-0a6b-4fa3-8a0c-2b630ee8b90d" name="Changes" comment="implemented OpenFrontDoor command">
+      <change beforePath="$PROJECT_DIR$/project.py" beforeDir="false" afterPath="$PROJECT_DIR$/project.py" afterDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -34,6 +36,7 @@
   &quot;associatedIndex&quot;: 0
 }</component>
   <component name="ProjectId" id="2oVKezQMWDrSGY0odAevkTuoCv4" />
+  <component name="ProjectLevelVcsManager" settingsEditedManually="true" />
   <component name="ProjectViewState">
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
@@ -74,7 +77,7 @@
       <workItem from="1731017664731" duration="17668000" />
       <workItem from="1731084756717" duration="1959000" />
       <workItem from="1731101515548" duration="2319000" />
-      <workItem from="1731103868233" duration="562000" />
+      <workItem from="1731103868233" duration="1013000" />
     </task>
     <task id="LOCAL-00001" summary="implemented openFrontDoor command">
       <option name="closed" value="true" />
@@ -92,7 +95,15 @@
       <option name="project" value="LOCAL" />
       <updated>1731103339849</updated>
     </task>
-    <option name="localTasksCounter" value="3" />
+    <task id="LOCAL-00003" summary="implemented OpenFrontDoor command">
+      <option name="closed" value="true" />
+      <created>1731104645210</created>
+      <option name="number" value="00003" />
+      <option name="presentableId" value="LOCAL-00003" />
+      <option name="project" value="LOCAL" />
+      <updated>1731104645210</updated>
+    </task>
+    <option name="localTasksCounter" value="4" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -112,7 +123,8 @@
   <component name="VcsManagerConfiguration">
     <MESSAGE value="implemented openFrontDoor command" />
     <MESSAGE value="implemented Get command" />
-    <option name="LAST_COMMIT_MESSAGE" value="implemented Get command" />
+    <MESSAGE value="implemented OpenFrontDoor command" />
+    <option name="LAST_COMMIT_MESSAGE" value="implemented OpenFrontDoor command" />
   </component>
   <component name="com.intellij.coverage.CoverageDataManagerImpl">
     <SUITE FILE_PATH="coverage/pa2_loops_are_so_easy$main.coverage" NAME="main Coverage Results" MODIFIED="1731086323684" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />

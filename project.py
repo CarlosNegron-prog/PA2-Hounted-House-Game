@@ -78,7 +78,13 @@ def OpenSecretRoom(current_room, inventory):
 #       in the current room, if it hasn't been picked up yet. Add the item
 #       to the player's inventory and mark it as collected.
 def Get(current_room, inventory):
-    print("Remove me and add your code here")
+    if room_objects[current_room]["in_inventory"] is False:
+        inventory.append(room_objects[current_room]["item"])
+        room_objects[current_room]["in_inventory"] = True
+        print(f"You have acquired {room_objects[current_room]['item']}")
+    else:
+        print(f"You have already acquired {room_objects[current_room]['item']}")
+
 
 # TODO: Implement `ShowInventory`. This function displays all items in the
 #       player's inventory.
@@ -132,6 +138,11 @@ def ProcessCommand(command, current_room, inventory, hiding):
         Quit()
     elif command == 'o':
         OpenFrontDoor(inventory, current_room)
+    elif command == "g":
+        if current_room == 'Library' or current_room == 'Dining Room' or current_room == 'Secret Room':
+            Get(current_room, inventory)
+        else:
+            print("There seems to be nothing here")
     else:
         print("Invalid command.")
 
