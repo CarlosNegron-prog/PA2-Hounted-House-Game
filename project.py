@@ -1,7 +1,6 @@
-import time
+import time, random
 # Hello, Introduction to Programming Students! Welcome to PA2!
 # Your task is to implement the necessary functions in this file.
-from click import command
 
 # In this assignment, we will work with dictionaries. Dictionaries are a
 # data structure used to store data in key-value pairs.
@@ -57,11 +56,6 @@ room_objects = {
 #       room's description (use `room_descriptions`). If invalid,
 #       print "You can't go that way."
 def Move(current_room, command):
-    if rooms[current_room][command] is None:
-        print("You can't go that way! Try another direction.")
-    else:
-        current_room = rooms[current_room][command]
-        print(room_descriptions[current_room])
     return current_room
 
 
@@ -75,14 +69,9 @@ def OpenFrontDoor(inventory, current_room):
 # TODO: Implement `OpenSecretRoom`. This function opens the secret room
 #       if the player is in the Garden and possesses the "mysterious hidden key".
 def OpenSecretRoom(current_room, inventory):
-    if current_room == 'Garden':
-        if "mysterious hidden key" in inventory:
-            rooms[current_room]['e'] = "Secret Room"
-            print("You opened the Secret Room")
-        elif "mysterious hidden key" not in inventory:
-            print("You need the mysterious hidden key to open the secret room")
+    print("secret room")
 
-# TODO: Implement `Get`. This function allows the player to pick up an item
+        # TODO: Implement `Get`. This function allows the player to pick up an item
 #       in the current room, if it hasn't been picked up yet. Add the item
 #       to the player's inventory and mark it as collected.
 def Get(current_room, inventory):
@@ -91,17 +80,7 @@ def Get(current_room, inventory):
 # TODO: Implement `ShowInventory`. This function displays all items in the
 #       player's inventory.
 def ShowInventory(inventory):
-    if len(inventory) == 0:
-        print("You have no items in your inventory")
-    else:
-        str_inventory = ""
-        i = 0
-        for item in inventory:
-            str_inventory += item
-            if i < len(inventory) - 1:
-                str_inventory += ", "
-            i += 1
-        print(f"Your inventory: {str_inventory}")
+    print(inventory)
 
 
 # TODO: Implement `Read`. This function allows the player to read the
@@ -112,11 +91,6 @@ def Read(inventory):
 # TODO: Implement `ToggleHide`. This function toggles the player's hiding
 #       state, printing the appropriate message.
 def ToggleHide(hiding):
-    hiding = not hiding
-    if hiding:
-        print("You are now hidden")
-    else:
-        print("You are now unhidden")
     return hiding
 
 
@@ -152,16 +126,6 @@ def ProcessCommand(command, current_room, inventory, hiding):
         Manual()
     elif command == 'q':
         Quit()
-    elif command in "nsweio" and hiding:
-        print("You need to unhide first!")
-    elif command in "nswe" and not hiding:
-        current_room = Move(current_room, command)
-    elif current_room == 'Garden' and command == 'o' and not hiding:
-        OpenSecretRoom(current_room, inventory)
-    elif command == 'i' and not hiding:
-        ShowInventory(inventory)
-    elif command == 'h':
-        hiding = ToggleHide(hiding)
     else:
         print("Invalid command.")
 
@@ -171,47 +135,6 @@ def ProcessCommand(command, current_room, inventory, hiding):
 # TODO: Implement `GhostEncounterDinningRoom`. This function presents
 #       the player with a riddle and checks if they solve it correctly.
 def GhostEncounterDinningRoom():
-    print("You found a ghost in the Dining Room\n"
-          "(DON'T press anything he is going to tell you something)")
-    time.sleep(3)
-    print("*The ghost wakes up with a yawn*")
-    time.sleep(3)
-    print("Ghost: Oh hello alive creature I haven't seen someone like you in years.")
-    time.sleep(3)
-    print("Ghost: But, I'm glad you are here let's play a game of trivia.")
-    time.sleep(3)
-    answer = ""
-    while answer != "yes" and answer != "no":
-        answer = input("Wanna play? (yes/no) ")
-    if answer == "no":
-        time.sleep(1)
-        print("You have been killed! The ghost got mad because you didn't play with him.")
-        exit()
-    time.sleep(1)
-    print("Ghost: Okay! Here goes the first question.\n"
-          "What is the capital of Puerto Rico?")
-    answer_1 = input()
-    if answer_1.lower() != "san juan":
-        time.sleep(1)
-        print("You have been killed! The answer was wrong.")
-        exit()
-    time.sleep(1)
-    print("Ghost: Correct!\n"
-          "Who won the elections in PR?")
-    answer_2 = input()
-    if answer_2.lower() != "jenniffer gonzalez":
-        time.sleep(1)
-        print("You have been killed! The answer was wrong.")
-        exit()
-    print("Ghost: Correct!\n"
-          "Who is the singer of the song 'Un Verano Sin Ti'?")
-    answer_3 = input()
-    if answer_3.lower() != "bad bunny":
-        time.sleep(1)
-        print("You have been killed! The answer was wrong.")
-        exit()
-    time.sleep(2)
-    print("The ghost disappeared!")
     return True
 
 
@@ -221,22 +144,10 @@ def GhostEncounterDinningRoom():
 # TODO: Implement `GhostEncounterLibraryRoom`. This function tells
 #       the player to hide. If they fail to hide, they lose the game.
 def GhostEncounterLibraryRoom():
-    print("You found a ghost in the Library room\n"
-          "You need to hide because it is going to kill you!")
-    # answer = input('> ')
-    # if answer == "h":
-    #     hiding = ToggleHide(True)
-    #     time.sleep(1)
-    #     print("The ghost disappeared!")
-    # else:
-    #     time.sleep(1)
-    #     print("The ghost killed you!\n"
-    #           "Did you really thought you could outrun a ghost?")
-    #     exit()
     return True
 
 # TODO: Implement `GhostEncounterGardenRoom`. This function makes
 #       the player lose an item from their inventory. Remember to update
 #       the `room_objects` `in_inventory` to false
 def GhostEncounterGardenRoom(inventory):
-    print("ghost garden")
+    return True
