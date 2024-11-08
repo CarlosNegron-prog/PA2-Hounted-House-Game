@@ -53,6 +53,11 @@ room_objects = {
     'Library': {'item': 'ancient_book of secrets', 'in_inventory': False},
     'Dining Room': {'item': 'mysterious hidden key', 'in_inventory': False},
     'Secret Room': {'item': 'glowing artifact', 'in_inventory': False},
+    "Pocket dimension": {"item": "THE MACGUFFIN", "in_inventory": False},
+    "Attic": {"item": "Dusty Shawl", "in_inventory": False},
+    "Cellar": {"item": "Bubbling Drink", "in_inventory": False},
+
+
     # TODO TASK 6 MYSTICAL ARTIFACTS
 }
 
