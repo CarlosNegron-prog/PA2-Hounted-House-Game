@@ -211,9 +211,9 @@ def GhostEncounterDinningRoom():
         exit()
     time.sleep(1)
     print("Ghost: Correct!\n"
-          "I'll let you continue your journey")
+          "Ghost: I'll let you continue your journey")
     time.sleep(2)
-    print("The ghost disappears")
+    print("*The ghost disappears*")
     return True
 
 
@@ -223,10 +223,56 @@ def GhostEncounterDinningRoom():
 # TODO: Implement `GhostEncounterLibraryRoom`. This function tells
 #       the player to hide. If they fail to hide, they lose the game.
 def GhostEncounterLibraryRoom():
+    print("You found a ghost in the Library room\n"
+          "You need to hide because it is going to kill you!")
+    check = False
+    unhide = False
+    while not unhide:
+        answer = input('> ')
+        if answer == "h" and not check:
+            print("You are now hidden")
+            time.sleep(2)
+            print("Ghost: Ah?? I thought I saw a living creature to take his soul")
+            time.sleep(2)
+            print("*The ghost proceeds to disappear*")
+            check = True
+        elif answer == "h" and check:
+            print("You are now unhidden")
+            unhide = True
+        elif answer in "nsweio" and not check:
+            print("You have been killed!\n"
+                  "Did you really think you could outrun a ghost?")
+            exit()
+        elif answer in "nsweio" and check:
+            print("You need to unhide first")
     return True
 
 # TODO: Implement `GhostEncounterGardenRoom`. This function makes
 #       the player lose an item from their inventory. Remember to update
 #       the `room_objects` `in_inventory` to false
 def GhostEncounterGardenRoom(inventory):
+    time.sleep(1)
+    print("You found a ghost in the Garden")
+    time.sleep(2)
+    print("The ghost scared you and took an item of your inventory and returned it to the place it belongs.")
+    if len(inventory) == 0:
+        time.sleep(2)
+        print("Ghost: LOL! You don't have any items with you.")
+        time.sleep(1)
+        print("*The ghost disappeared laughing at you*")
+        return True
+    if len(inventory) == 1:
+        lost = inventory.pop()
+        time.sleep(2)
+        print(f"The ghost took this: {lost}")
+        time.sleep(1)
+        print("*The ghost disappeared laughing at you*")
+        return True
+    if len(inventory) >= 2:
+        random_v = random.randint(0, len(inventory) - 1)
+        lost = inventory.pop(random_v)
+        time.sleep(2)
+        print(f"The ghost took this: {lost}")
+        time.sleep(1)
+        print("*The ghost disappeared laughing at you*")
     return True
