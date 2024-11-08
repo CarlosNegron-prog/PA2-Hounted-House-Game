@@ -159,7 +159,7 @@ def ProcessCommand(command, current_room, inventory, hiding):
     elif command == 'o':
         OpenFrontDoor(inventory, current_room)
     elif command == "g":
-        if current_room == 'Library' or current_room == 'Dining Room' or current_room == 'Secret Room':
+        if current_room == 'Library' or current_room == 'Dining Room' or current_room == 'Secret Room' or current_room == 'Pocket dimension' or current_room == "Attic" or current_room == "Cellar":
             Get(current_room, inventory)
         else:
             print("There seems to be nothing here")
