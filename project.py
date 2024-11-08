@@ -26,6 +26,12 @@ rooms = {
     'Dining Room': {'n': None, 's': None, 'e': 'Garden', 'w': 'Grand Hall'},
     'Garden': {'n': None, 's': None, 'e': None, 'w': 'Dining Room'},
     'Secret Room': {'n': None, 's': None, 'e': None, 'w': 'Garden'},
+    "Attic": {"n": "Pocket dimension", "s": "Grand Hall", "e": None, "w": None},
+    "Pocket dimension": {"n": None, "s": "Attic", "e": None, "w": None},
+    "Chilly Room": {"n": "Dining Room", "s": None, "e": None, "w": None},
+    "Cellar": {"n": None, "s": None, "e": None, "w": "Kitchen"},
+    "Kitchen" : {"n": None, "s": "Dining Room", "e": "Cellar", "w": None},
+
     # TODO TASK 4 EXPAND THE HOUSE
 }
 
@@ -34,7 +40,13 @@ room_descriptions = {
     'Library': "You are surrounded by towering ancient books in the Library.",
     'Dining Room': "The dusty Dining Room feels eerily quiet.",
     'Garden': "You find yourself in an overgrown Garden.",
-    'Secret Room': "A mysterious Secret Room with a glowing artifact lies ahead."
+    'Secret Room': "A mysterious Secret Room with a glowing artifact lies ahead.",
+    "Attic": "The Attic feels strange.",
+    "Pocket dimension": "You have been rifted into a pocket dimension.",
+    "Chilly Room": "Its awfully chilly in this room.",
+    "Cellar": "You stepped into the Cellar, no ones beem here in a long time",
+    "Kitchen" : "You arrived at the Kitchen"
+
 }
 
 room_objects = {
