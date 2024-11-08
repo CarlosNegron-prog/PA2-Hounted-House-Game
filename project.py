@@ -95,7 +95,10 @@ def ShowInventory(inventory):
 # TODO: Implement `Read`. This function allows the player to read the
 #       "ancient_book of secrets" if it's in the inventory.
 def Read(inventory):
-    print("Remove me and add your code here")
+    for item in inventory:
+        if item == "ancient_book of secrets":
+            print("Real eyes, Realize, Real lies...")
+
 
 # TODO: Implement `ToggleHide`. This function toggles the player's hiding
 #       state, printing the appropriate message.
@@ -143,6 +146,8 @@ def ProcessCommand(command, current_room, inventory, hiding):
             Get(current_room, inventory)
         else:
             print("There seems to be nothing here")
+    elif command == "r":
+        Read(inventory)
     else:
         print("Invalid command.")
 
