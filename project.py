@@ -111,6 +111,11 @@ def Read(inventory):
 # TODO: Implement `ToggleHide`. This function toggles the player's hiding
 #       state, printing the appropriate message.
 def ToggleHide(hiding):
+    hiding = not hiding
+    if hiding:
+        print("You are now hidden")
+    else:
+        print("You are now unhidden")
     return hiding
 
 
@@ -146,12 +151,16 @@ def ProcessCommand(command, current_room, inventory, hiding):
         Manual()
     elif command == 'q':
         Quit()
+    elif command in "nsweio" and hiding:
+        print("You need to unhide first!")
     elif command in "nswe" and not hiding:
         current_room = Move(current_room, command)
     elif current_room == 'Garden' and command == 'o' and not hiding:
         OpenSecretRoom(current_room, inventory)
     elif command == 'i' and not hiding:
         ShowInventory(inventory)
+    elif command == 'h':
+        hiding = ToggleHide(hiding)
     else:
         print("Invalid command.")
 
