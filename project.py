@@ -90,7 +90,17 @@ def Get(current_room, inventory):
 # TODO: Implement `ShowInventory`. This function displays all items in the
 #       player's inventory.
 def ShowInventory(inventory):
-    print(inventory)
+    if len(inventory) == 0:
+        print("You have no items in your inventory")
+    else:
+        str_inventory = ""
+        i = 0
+        for item in inventory:
+            str_inventory += item
+            if i < len(inventory) - 1:
+                str_inventory += ", "
+            i += 1
+        print(f"Your inventory: {str_inventory}")
 
 
 # TODO: Implement `Read`. This function allows the player to read the
@@ -140,6 +150,8 @@ def ProcessCommand(command, current_room, inventory, hiding):
         current_room = Move(current_room, command)
     elif current_room == 'Garden' and command == 'o' and not hiding:
         OpenSecretRoom(current_room, inventory)
+    elif command == 'i' and not hiding:
+        ShowInventory(inventory)
     else:
         print("Invalid command.")
 
