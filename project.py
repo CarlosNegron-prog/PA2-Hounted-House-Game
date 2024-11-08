@@ -56,6 +56,11 @@ room_objects = {
 #       room's description (use `room_descriptions`). If invalid,
 #       print "You can't go that way."
 def Move(current_room, command):
+    if rooms[current_room][command] is None:
+        print("You can't go that way! Try another direction.")
+    else:
+        current_room = rooms[current_room][command]
+        print(room_descriptions[current_room])
     return current_room
 
 
@@ -126,6 +131,8 @@ def ProcessCommand(command, current_room, inventory, hiding):
         Manual()
     elif command == 'q':
         Quit()
+    elif command in "nswe" and not hiding:
+        current_room = Move(current_room, command)
     else:
         print("Invalid command.")
 
