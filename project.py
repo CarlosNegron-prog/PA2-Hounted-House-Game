@@ -1,6 +1,5 @@
 # Hello, Introduction to Programming Students! Welcome to PA2!
 # Your task is to implement the necessary functions in this file.
-from jinja2.utils import missing
 
 # In this assignment, we will work with dictionaries. Dictionaries are a
 # data structure used to store data in key-value pairs.
@@ -22,11 +21,17 @@ from jinja2.utils import missing
 #     whether the item has been picked up.
 
 rooms = {
-    'Grand Hall': {'n': "Attic", 's': 'Library', 'e': 'Dining Room', 'w': None},
+    'Grand Hall': {'n': None, 's': 'Library', 'e': 'Dining Room', 'w': None},
     'Library': {'n': 'Grand Hall', 's': None, 'e': None, 'w': None},
-    'Dining Room': {'n': "Kitchen", 's': "Chilly Room", 'e': 'Garden', 'w': 'Grand Hall'},
+    'Dining Room': {'n': None, 's': None, 'e': 'Garden', 'w': 'Grand Hall'},
     'Garden': {'n': None, 's': None, 'e': None, 'w': 'Dining Room'},
     'Secret Room': {'n': None, 's': None, 'e': None, 'w': 'Garden'},
+    "Attic": {"n": "Pocket dimension", "s": "Grand Hall", "e": None, "w": None},
+    "Pocket dimension": {"n": None, "s": "Attic", "e": None, "w": None},
+    "Chilly Room": {"n": "Dining Room", "s": None, "e": None, "w": None},
+    "Cellar": {"n": None, "s": None, "e": None, "w": "Kitchen"},
+    "Kitchen" : {"n": None, "s": "Dining Room", "e": "Cellar", "w": None},
+
     # TODO TASK 4 EXPAND THE HOUSE
 }
 
@@ -36,12 +41,22 @@ room_descriptions = {
     'Dining Room': "The dusty Dining Room feels eerily quiet.",
     'Garden': "You find yourself in an overgrown Garden.",
     'Secret Room': "A mysterious Secret Room with a glowing artifact lies ahead.",
+    "Attic": "The Attic feels strange.",
+    "Pocket dimension": "You have been rifted into a pocket dimension.",
+    "Chilly Room": "Its awfully chilly in this room.",
+    "Cellar": "You stepped into the Cellar, no ones beem here in a long time",
+    "Kitchen" : "You arrived at the Kitchen"
+
 }
 
 room_objects = {
     'Library': {'item': 'ancient_book of secrets', 'in_inventory': False},
     'Dining Room': {'item': 'mysterious hidden key', 'in_inventory': False},
     'Secret Room': {'item': 'glowing artifact', 'in_inventory': False},
+    "Pocket dimension": {"item": "THE MACGUFFIN", "in_inventory": False},
+    "Attic": {"item": "Dusty Shawl", "in_inventory": False},
+    "Cellar": {"item": "Bubbling Drink", "in_inventory": False},
+
 
     # TODO TASK 6 MYSTICAL ARTIFACTS
 }
@@ -57,24 +72,19 @@ room_objects = {
 #       room's description (use `room_descriptions`). If invalid,
 #       print "You can't go that way."
 def Move(current_room, command):
-    if rooms[current_room][command] is None:
-        print("You can't go that way! Try another command")
-    else:
-        current_room = rooms[current_room][command]
-        print(room_descriptions[current_room])
+    print("Remove me and add your code here")
     return current_room
+
 
 # TODO: Implement `OpenFrontDoor`. This function checks if the player
 #       wins the game. If the player is in the 'Grand Hall' and has 5 items
 #       in the inventory, print a victory message and call `exit()`.
 def OpenFrontDoor(inventory, current_room):
-    if len(inventory) >= 5 and  current_room == 'Grand Hall':
+    if len(inventory) >= 5 and current_room == 'Grand Hall':
         print("The magic door has unlocked. You are free!! \nFor now...")
         exit(0)
     else:
         print("The door is locked. Something must be missing")
-#
-
 
 # TODO: Implement `OpenSecretRoom`. This function opens the secret room
 #       if the player is in the Garden and possesses the "mysterious hidden key".
@@ -102,9 +112,12 @@ def ShowInventory(inventory):
 # TODO: Implement `Read`. This function allows the player to read the
 #       "ancient_book of secrets" if it's in the inventory.
 def Read(inventory):
+    for item in inventory:
+        if item == "ancient_book of secrets":
+            print("Real eyes, Realize, Real lies...")
 
 
-#  TODO: Implement `ToggleHide`. This function toggles the player's hiding
+# TODO: Implement `ToggleHide`. This function toggles the player's hiding
 #       state, printing the appropriate message.
 def ToggleHide(hiding):
     print("Remove me and add your code here")
@@ -143,15 +156,17 @@ def ProcessCommand(command, current_room, inventory, hiding):
         Manual()
     elif command == 'q':
         Quit()
-    elif command in "nswe":
-        current_room = Move(current_room, command)
-    elif command == "o":
+    elif command == 'o':
         OpenFrontDoor(inventory, current_room)
     elif command == "g":
-        if current_room == 'Library' or current_room == 'Dining Room' or current_room == 'Secret Room':
+        if current_room == 'Library' or current_room == 'Dining Room' or current_room == 'Secret Room' or current_room == 'Pocket dimension' or current_room == "Attic" or current_room == "Cellar":
             Get(current_room, inventory)
         else:
             print("There seems to be nothing here")
+    elif command == "r":
+        Read(inventory)
+    else:
+        print("Invalid command.")
 
     return current_room, hiding
 
