@@ -23,7 +23,7 @@
 rooms = {
     'Grand Hall': {'n': "Attic", 's': 'Library', 'e': 'Dining Room', 'w': None},
     'Library': {'n': 'Grand Hall', 's': None, 'e': None, 'w': None},
-    'Dining Room': {'n': None, 's': None, 'e': 'Garden', 'w': 'Grand Hall'},
+    'Dining Room': {'n': "Kitchen", 's': "Chilly Room", 'e': 'Garden', 'w': 'Grand Hall'},
     'Garden': {'n': None, 's': None, 'e': None, 'w': 'Dining Room'},
     'Secret Room': {'n': None, 's': None, 'e': None, 'w': 'Garden'},
     "Attic": {"n": "Pocket dimension", "s": "Grand Hall", "e": None, "w": None},
