@@ -85,6 +85,7 @@ def OpenFrontDoor(inventory, current_room):
         exit(0)
     else:
         print("The door is locked. Something must be missing")
+        print("Maybe you need to gather a few mystical things first, but where?")
 
 # TODO: Implement `OpenSecretRoom`. This function opens the secret room
 #       if the player is in the Garden and possesses the "mysterious hidden key".
@@ -115,6 +116,7 @@ def Read(inventory):
     for item in inventory:
         if item == "ancient_book of secrets":
             print("Real eyes, Realize, Real lies...")
+            print("Try using a mysterious hidden key to find a secret room,the garden looks a little suspicious.")
 
 
 # TODO: Implement `ToggleHide`. This function toggles the player's hiding
