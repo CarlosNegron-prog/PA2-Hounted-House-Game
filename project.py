@@ -85,7 +85,7 @@ def OpenFrontDoor(inventory, current_room):
         exit(0)
     else:
         print("The door is locked. Something must be missing")
-        print("Maybe you need to gather a few mystical things first, but where?")
+        print("Perhaps you need to gather a few mystical things first, but where?")
 
 # TODO: Implement `OpenSecretRoom`. This function opens the secret room
 #       if the player is in the Garden and possesses the "mysterious hidden key".
