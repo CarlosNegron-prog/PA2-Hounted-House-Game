@@ -44,7 +44,6 @@
     "Python.main.executor": "Run",
     "Python.project.executor": "Run",
     "RunOnceActivity.ShowReadmeOnStart": "true",
-    "git-widget-placeholder": "Task1-Carlos",
     "last_opened_file_path": "C:/Users/candr/PycharmProjects/pa2-loops-are-so-easy",
     "node.js.detected.package.eslint": "true",
     "node.js.detected.package.tslint": "true",
@@ -148,7 +147,8 @@
     <MESSAGE value="implemented Get command" />
     <MESSAGE value="implemented Read command" />
     <MESSAGE value="Task 4 expanded house" />
-    <option name="LAST_COMMIT_MESSAGE" value="Task 4 expanded house" />
+    <MESSAGE value="merging task-carlos branch with master" />
+    <option name="LAST_COMMIT_MESSAGE" value="merging task-carlos branch with master" />
   </component>
   <component name="com.intellij.coverage.CoverageDataManagerImpl">
     <SUITE FILE_PATH="coverage/pa2_loops_are_so_easy$main.coverage" NAME="main Coverage Results" MODIFIED="1731086323684" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
