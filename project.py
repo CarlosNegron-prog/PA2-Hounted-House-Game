@@ -318,3 +318,4 @@ def GhostEncounterGardenRoom(inventory):
         time.sleep(1)
         print("*The ghost disappeared laughing at you*")
     return True
+
