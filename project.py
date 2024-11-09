@@ -21,7 +21,7 @@
 #     whether the item has been picked up.
 
 rooms = {
-    'Grand Hall': {'n': None, 's': 'Library', 'e': 'Dining Room', 'w': None},
+    'Grand Hall': {'n': "Attic", 's': 'Library', 'e': 'Dining Room', 'w': None},
     'Library': {'n': 'Grand Hall', 's': None, 'e': None, 'w': None},
     'Dining Room': {'n': None, 's': None, 'e': 'Garden', 'w': 'Grand Hall'},
     'Garden': {'n': None, 's': None, 'e': None, 'w': 'Dining Room'},
